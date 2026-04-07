@@ -1,0 +1,11 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+#bilde {
+    position: absolute;
+    width: 200px;
+    pointer-events: auto;
+}
