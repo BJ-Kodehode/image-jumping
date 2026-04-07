@@ -1,4 +1,5 @@
-const bilde = document.getElementById("bilde");
+const bilde1 = document.getElementById("bilde1");
+const bilde2 = document.getElementById("bilde2");
 
 const farger = [
     "#FF5733",
@@ -11,26 +12,11 @@ const farger = [
     "#8DFF33"
 ];
 
-let targetX = 0;
-let targetY = 0;
-let currentX = 0;
-let currentY = 0;
-
-function nyDestinasjon() {
-    targetX = Math.random() * (window.innerWidth - bilde.clientWidth);
-    targetY = Math.random() * (window.innerHeight - bilde.clientHeight);
-}
-
-function flyttSmooth() {
-    const speed = 0.05;
-
-    currentX += (targetX - currentX) * speed;
-    currentY += (targetY - currentY) * speed;
-
-    bilde.style.left = currentX + "px";
-    bilde.style.top = currentY + "px";
-
-    requestAnimationFrame(flyttSmooth);
+function nyDestinasjon(bilde) {
+    const x = Math.random() * (window.innerWidth - bilde.clientWidth);
+    const y = Math.random() * (window.innerHeight - bilde.clientHeight);
+    bilde.style.left = x + "px";
+    bilde.style.top = y + "px";
 }
 
 function tilfeldigBakgrunn() {
@@ -43,12 +29,15 @@ function tilfeldigBakgrunn() {
 // Endre bakgrunn hver 5 sekund
 setInterval(tilfeldigBakgrunn, 5000);
 
-// Flytt til ny destinasjon hver 2 sekund
-setInterval(nyDestinasjon, 2000);
+// Flytt beide bilder til ny destinasjon hver 2 sekund
+setInterval(() => {
+    nyDestinasjon(bilde1);
+    nyDestinasjon(bilde2);
+}, 2000);
 
 // Start
 window.onload = () => {
-    nyDestinasjon();
-    flyttSmooth();
+    nyDestinasjon(bilde1);
+    nyDestinasjon(bilde2);
     tilfeldigBakgrunn();
 };
