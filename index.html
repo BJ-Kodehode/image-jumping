@@ -3,12 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoppende bilde</title>
+    <title>BOUNCE ZONE 3000</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <img id="bilde1" src="image.png" alt="Bilde">
-    <img id="bilde2" src="image2.png" alt="Bilde">
+    <canvas id="canvas"></canvas>
+
+    <div id="ui">
+        <div class="stat">
+            <div class="stat-value" id="bounceCount">0</div>
+            <div class="stat-label">BOUNCES</div>
+        </div>
+        <div class="sep"></div>
+        <div class="stat">
+            <div class="stat-value" id="speedDisplay">1.0x</div>
+            <div class="stat-label">FART</div>
+        </div>
+        <div class="sep"></div>
+        <div class="stat">
+            <div class="stat-value" id="ballCount">2</div>
+            <div class="stat-label">BILDER</div>
+        </div>
+    </div>
+
+    <div id="hint">
+        <kbd>KLIKK</kbd> Legg til bilde &nbsp;
+        <kbd>+</kbd><kbd>−</kbd> Fart &nbsp;
+        <kbd>S</kbd> Sakte-mo &nbsp;
+        <kbd>SPACE</kbd> Gravitasjon &nbsp;
+        <kbd>R</kbd> Reset
+    </div>
 
     <script src="script.js"></script>
 </body>
