@@ -661,12 +661,12 @@ function drawWatermark() {
     ctx.fillStyle = `rgba(255,220,80,${0.45 + glow * 0.25})`;
     ctx.shadowBlur = 0;
     ctx.letterSpacing = '2px';
-    ctx.fillText('KODEHODE.DEV', textX, midY + 4);
+    ctx.fillText('MOBO.DEV', textX, midY + 4);
 
     // micro tagline
     ctx.font      = '300 8px "Segoe UI", sans-serif';
     ctx.fillStyle = `rgba(255,255,255,${0.18 + glow * 0.1})`;
-    ctx.fillText('BOUNCE ZONE 3000', textX, midY + 18);
+    ctx.fillText('BOUNCE ZONE', textX, midY + 18);
 
     ctx.restore();
 }
