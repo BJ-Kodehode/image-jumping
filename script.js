@@ -9,7 +9,7 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
-/*
+
 // ─── Audio ───────────────────────────────────────────────────────────────────
 const AC = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -74,7 +74,7 @@ function playHonk() {
         o.stop(AC.currentTime + t + 0.35);
     });
 }
-*/
+
 
 // ─── State ───────────────────────────────────────────────────────────────────
 let bounceCount    = 0;
