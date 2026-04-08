@@ -282,7 +282,7 @@ function triggerMilestone(n) {
 }
 
 // ─── Balls ────────────────────────────────────────────────────────────────────
-const SOURCES = ['image.png', 'image2.png', 'image3.png'];
+const SOURCES = ['image.png', 'image2.png'];
 const balls   = [];
 const MAX_BALLS = 8;
 
@@ -319,7 +319,7 @@ function createBall(src, x, y) {
 
 balls.push(createBall('image.png'));
 balls.push(createBall('image2.png'));
-balls.push(createBall('image3.png'));
+//balls.push(createBall('image3.png'));
 
 // ─── Physics ─────────────────────────────────────────────────────────────────
 function step(ball, dt) {
