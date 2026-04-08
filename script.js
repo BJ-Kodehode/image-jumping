@@ -590,8 +590,8 @@ function drawBall(ball) {
 }
 
 // ─── Watermark ────────────────────────────────────────────────────────────────
-/* const wm = { img: new Image(), ready: false };
-wm.img.src     = 'MBlogo.png';
+const wm = { img: new Image(), ready: false };
+wm.img.src     = 'BJgiml.png';
 wm.img.onload  = () => { wm.ready = true; };
 
 function drawWatermark() {
@@ -673,7 +673,7 @@ function drawWatermark() {
     ctx.fillText('BOUNCE ZONE', textX, midY + 18);
 
     ctx.restore();
-} */
+}
 
 // ─── UI helpers ──────────────────────────────────────────────────────────────
 function updateUI() {
