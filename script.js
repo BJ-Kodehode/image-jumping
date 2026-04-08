@@ -213,7 +213,7 @@ function drawTrail(ball) {
 }
 
 // ─── Clown overlay ────────────────────────────────────────────────────────────
-/*function drawClownOverlay(ball) {
+function drawClownOverlay(ball) {
     const t   = performance.now() * 0.001;
     const cx  = ball.x;
     const cy  = ball.y;
@@ -260,7 +260,7 @@ function drawTrail(ball) {
 
     ctx.restore();
 }
-*/
+
 // ─── Milestone ────────────────────────────────────────────────────────────────
 let milestoneEl = null;
 let milestoneTimer = 0;
@@ -282,7 +282,7 @@ function triggerMilestone(n) {
 }
 
 // ─── Balls ────────────────────────────────────────────────────────────────────
-const SOURCES = ['image.png', 'image2.png'];
+const SOURCES = ['image.png', 'image2.png', 'image3.png', 'image4.png', 'image5.png'];
 const balls   = [];
 const MAX_BALLS = 8;
 
@@ -293,7 +293,7 @@ function randomColor() {
 function createBall(src, x, y) {
     const img   = new Image();
     img.src     = src;
-    const isClown = src.includes('image3');
+    const isClown = src.includes('image4.png') || src.includes('image5.png'); // designate images 4 and 5 as the clown
     const size  = isClown ? 150 + Math.random() * 40 : 120 + Math.random() * 60;
     const angle = Math.random() * Math.PI * 2;
     const speed = (3 + Math.random() * 4) * speedMult;
@@ -319,7 +319,9 @@ function createBall(src, x, y) {
 
 balls.push(createBall('image.png'));
 balls.push(createBall('image2.png'));
-//balls.push(createBall('image3.png'));
+balls.push(createBall('image3.png'));
+balls.push(createBall('image4.png'));  
+balls.push(createBall('image5.png'));
 
 // ─── Physics ─────────────────────────────────────────────────────────────────
 function step(ball, dt) {
