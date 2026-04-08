@@ -9,6 +9,7 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
+/*
 // ─── Audio ───────────────────────────────────────────────────────────────────
 const AC = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -73,6 +74,7 @@ function playHonk() {
         o.stop(AC.currentTime + t + 0.35);
     });
 }
+*/
 
 // ─── State ───────────────────────────────────────────────────────────────────
 let bounceCount    = 0;
@@ -211,7 +213,7 @@ function drawTrail(ball) {
 }
 
 // ─── Clown overlay ────────────────────────────────────────────────────────────
-function drawClownOverlay(ball) {
+/*function drawClownOverlay(ball) {
     const t   = performance.now() * 0.001;
     const cx  = ball.x;
     const cy  = ball.y;
@@ -258,7 +260,7 @@ function drawClownOverlay(ball) {
 
     ctx.restore();
 }
-
+*/
 // ─── Milestone ────────────────────────────────────────────────────────────────
 let milestoneEl = null;
 let milestoneTimer = 0;
@@ -275,7 +277,7 @@ function triggerMilestone(n) {
     milestoneEl.style.opacity = '1';
     milestoneEl.style.transform = 'translate(-50%,-50%) scale(1)';
     milestoneTimer = 120;
-    playMilestone();
+    // playMilestone();
     shakeFrames = 25; shakeIntensity = 8;
 }
 
@@ -390,12 +392,12 @@ function step(ball, dt) {
 
         if (ball.clown) {
             spawnParticles(ball.x, ball.y, '#fff', 28, true);
-            playHonk();
+            // playHonk();
             spawnPopup(ball.x, ball.y - ball.size * 0.6, 'HONK!', '#ffe600', 36);
             ball.glow = `hsl(${Math.random()*360},100%,60%)`;
         } else {
             spawnParticles(ball.x, ball.y, ball.glow, 10);
-            playBounce(vel, true);
+            // playBounce(vel, true);
             ball.glow = randomColor();
         }
     }
@@ -439,13 +441,13 @@ function ballCollisions() {
 
                 if (a.clown || b.clown) {
                     spawnParticles(midX, midY, '#fff', 35, true);
-                    playHonk();
+                    // playHonk();
                     spawnPopup(midX, midY - 40, 'HONK! 🤡', '#ffe600', 40);
                     if (a.clown) a.glow = `hsl(${Math.random()*360},100%,60%)`;
                     if (b.clown) b.glow = `hsl(${Math.random()*360},100%,60%)`;
                 } else {
                     spawnParticles(midX, midY, '#fff', 22);
-                    playBounce(vel, false);
+                    // playBounce(vel, false);
                     a.glow = randomColor();
                     b.glow = randomColor();
                 }
@@ -586,7 +588,7 @@ function drawBall(ball) {
 }
 
 // ─── Watermark ────────────────────────────────────────────────────────────────
-const wm = { img: new Image(), ready: false };
+/* const wm = { img: new Image(), ready: false };
 wm.img.src     = 'MBlogo.png';
 wm.img.onload  = () => { wm.ready = true; };
 
@@ -669,7 +671,7 @@ function drawWatermark() {
     ctx.fillText('BOUNCE ZONE', textX, midY + 18);
 
     ctx.restore();
-}
+} */
 
 // ─── UI helpers ──────────────────────────────────────────────────────────────
 function updateUI() {
@@ -757,7 +759,7 @@ window.addEventListener('keydown', e => {
             gravBomb   = true;
             gravCenter = { x: canvas.width / 2, y: canvas.height / 2 };
             gravTimer  = 90;
-            playGravityBomb();
+            // playGravityBomb();
             shakeFrames = 15; shakeIntensity = 6;
             break;
         case '+':
